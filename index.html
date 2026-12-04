@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог товаров для рабочего места</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="catalog">
+    <header class="intro">
+      <h1>Каталог товаров</h1>
+      <p>Техника, освещение и аксессуары для рабочего места</p>
+    </header>
+
+    <form class="controls" id="catalog-controls" role="search" aria-label="Поиск и фильтрация товаров">
+      <div class="field">
+        <label for="search">Поиск по названию</label>
+        <input id="search" type="search" placeholder="Например, лампа" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="category">Категория</label>
+        <select id="category">
+          <option value="">Все</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">Сортировка</label>
+        <select id="sort">
+          <option value="">По умолчанию</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+        </select>
+      </div>
+      <button type="reset">Сбросить</button>
+    </form>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-header">
+        <h2 id="results-title">Товары</h2>
+        <p id="result-count" role="status" aria-atomic="true"></p>
+      </div>
+      <ul class="product-list" id="product-list" aria-label="Список товаров" hidden></ul>
+      <noscript><p>Для работы каталога включите JavaScript в браузере.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>
